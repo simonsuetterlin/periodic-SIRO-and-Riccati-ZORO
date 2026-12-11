@@ -1,0 +1,1454 @@
+{
+  "distances": [
+    -0.02,
+    -0.01,
+    0.0,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06
+  ],
+  "models": [
+    "nominal",
+    "state_feedback_qr",
+    "SIRO",
+    "RICCATI_ZORO",
+    "RICCATI_ZORO_FIXED_WEIGHTS"
+  ],
+  "runs": 5,
+  "timer": "The convergence_time_s column sums solver.solve() and any separate nominal solve and periodic LQR initialization. Internal nominal initialization is included. Solver construction, reference-guess preparation, post-solve checks and plots are excluded.",
+  "configurations": {
+    "nominal": {
+      "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "casadi": "3.7.2",
+      "numpy": "2.3.4",
+      "scipy": "1.16.0",
+      "matplotlib": "3.10.3",
+      "parameters": {
+        "dt": 0.05,
+        "N": 50,
+        "mass": 0.5,
+        "inertia": 0.04,
+        "arm_length": 0.2,
+        "gravity": 9.81,
+        "max_fl": 4.0,
+        "max_fr": 4.0,
+        "x0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          1.5,
+          1.5
+        ],
+        "reference_type": "infinity",
+        "reference_center": [
+          1.0,
+          1.0
+        ],
+        "reference_radius": 0.25,
+        "flight_area_distance": -0.02,
+        "fixed_initial_state_periodic_idx": [
+          0,
+          1
+        ],
+        "state_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "terminal_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "control_tracking_weight": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "Q": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "Q_terminal": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "R": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "pz_min": -0.05,
+        "pz_max": 2.0,
+        "pitch_max": 0.7853981633974483,
+        "std_w": [
+          0.0,
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          0.2
+        ],
+        "violation_probability": 0.1,
+        "backoff_eps": 1e-05,
+        "linear_solver": "mumps",
+        "model": "nominal",
+        "periodic": true,
+        "periodic_riccati_solver": "iterative",
+        "periodic_covariance_solver": "iterative",
+        "riccati_step_regu": 0.0,
+        "nominal_step_regu": 0.0,
+        "covariance_propagation": "covariance",
+        "qr_regularization": 1e-16,
+        "feedback_regularization": 0.0,
+        "periodic_lqr_initialization": false
+      }
+    },
+    "state_feedback_qr": {
+      "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "casadi": "3.7.2",
+      "numpy": "2.3.4",
+      "scipy": "1.16.0",
+      "matplotlib": "3.10.3",
+      "parameters": {
+        "dt": 0.05,
+        "N": 50,
+        "mass": 0.5,
+        "inertia": 0.04,
+        "arm_length": 0.2,
+        "gravity": 9.81,
+        "max_fl": 4.0,
+        "max_fr": 4.0,
+        "x0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          1.5,
+          1.5
+        ],
+        "reference_type": "infinity",
+        "reference_center": [
+          1.0,
+          1.0
+        ],
+        "reference_radius": 0.25,
+        "flight_area_distance": -0.02,
+        "fixed_initial_state_periodic_idx": [
+          0,
+          1
+        ],
+        "state_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "terminal_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "control_tracking_weight": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "Q": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "Q_terminal": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "R": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "pz_min": -0.05,
+        "pz_max": 2.0,
+        "pitch_max": 0.7853981633974483,
+        "std_w": [
+          0.0,
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          0.2
+        ],
+        "violation_probability": 0.1,
+        "backoff_eps": 1e-05,
+        "linear_solver": "mumps",
+        "model": "state_feedback",
+        "periodic": true,
+        "periodic_riccati_solver": "iterative",
+        "periodic_covariance_solver": "iterative",
+        "riccati_step_regu": 0.0,
+        "nominal_step_regu": 0.0,
+        "covariance_propagation": "qr",
+        "qr_regularization": 1e-16,
+        "feedback_regularization": 1e-06,
+        "periodic_lqr_initialization": true
+      }
+    },
+    "SIRO": {
+      "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "casadi": "3.7.2",
+      "numpy": "2.3.4",
+      "scipy": "1.16.0",
+      "matplotlib": "3.10.3",
+      "parameters": {
+        "dt": 0.05,
+        "N": 50,
+        "mass": 0.5,
+        "inertia": 0.04,
+        "arm_length": 0.2,
+        "gravity": 9.81,
+        "max_fl": 4.0,
+        "max_fr": 4.0,
+        "x0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          1.5,
+          1.5
+        ],
+        "reference_type": "infinity",
+        "reference_center": [
+          1.0,
+          1.0
+        ],
+        "reference_radius": 0.25,
+        "flight_area_distance": -0.02,
+        "fixed_initial_state_periodic_idx": [
+          0,
+          1
+        ],
+        "state_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "terminal_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "control_tracking_weight": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "Q": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "Q_terminal": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "R": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "pz_min": -0.05,
+        "pz_max": 2.0,
+        "pitch_max": 0.7853981633974483,
+        "std_w": [
+          0.0,
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          0.2
+        ],
+        "violation_probability": 0.1,
+        "backoff_eps": 1e-05,
+        "linear_solver": "mumps",
+        "model": "SIRO",
+        "periodic": true,
+        "periodic_riccati_solver": "iterative",
+        "periodic_covariance_solver": "iterative",
+        "riccati_step_regu": 0.0,
+        "nominal_step_regu": 0.0,
+        "covariance_propagation": "covariance",
+        "qr_regularization": 1e-16,
+        "feedback_regularization": 0.0,
+        "periodic_lqr_initialization": false
+      }
+    },
+    "RICCATI_ZORO": {
+      "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "casadi": "3.7.2",
+      "numpy": "2.3.4",
+      "scipy": "1.16.0",
+      "matplotlib": "3.10.3",
+      "parameters": {
+        "dt": 0.05,
+        "N": 50,
+        "mass": 0.5,
+        "inertia": 0.04,
+        "arm_length": 0.2,
+        "gravity": 9.81,
+        "max_fl": 4.0,
+        "max_fr": 4.0,
+        "x0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          1.5,
+          1.5
+        ],
+        "reference_type": "infinity",
+        "reference_center": [
+          1.0,
+          1.0
+        ],
+        "reference_radius": 0.25,
+        "flight_area_distance": -0.02,
+        "fixed_initial_state_periodic_idx": [
+          0,
+          1
+        ],
+        "state_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "terminal_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "control_tracking_weight": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "Q": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "Q_terminal": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "R": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "pz_min": -0.05,
+        "pz_max": 2.0,
+        "pitch_max": 0.7853981633974483,
+        "std_w": [
+          0.0,
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          0.2
+        ],
+        "violation_probability": 0.1,
+        "backoff_eps": 1e-05,
+        "linear_solver": "mumps",
+        "model": "RICCATI_ZORO",
+        "periodic": true,
+        "periodic_riccati_solver": "iterative",
+        "periodic_covariance_solver": "iterative",
+        "riccati_step_regu": 0.0,
+        "nominal_step_regu": 0.0,
+        "covariance_propagation": "covariance",
+        "qr_regularization": 1e-16,
+        "feedback_regularization": 0.0,
+        "periodic_lqr_initialization": false
+      }
+    },
+    "RICCATI_ZORO_FIXED_WEIGHTS": {
+      "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "casadi": "3.7.2",
+      "numpy": "2.3.4",
+      "scipy": "1.16.0",
+      "matplotlib": "3.10.3",
+      "parameters": {
+        "dt": 0.05,
+        "N": 50,
+        "mass": 0.5,
+        "inertia": 0.04,
+        "arm_length": 0.2,
+        "gravity": 9.81,
+        "max_fl": 4.0,
+        "max_fr": 4.0,
+        "x0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          1.5,
+          1.5
+        ],
+        "reference_type": "infinity",
+        "reference_center": [
+          1.0,
+          1.0
+        ],
+        "reference_radius": 0.25,
+        "flight_area_distance": -0.02,
+        "fixed_initial_state_periodic_idx": [
+          0,
+          1
+        ],
+        "state_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "terminal_tracking_weight": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "control_tracking_weight": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "Q": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "Q_terminal": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "R": [
+          [
+            0.001,
+            0.0
+          ],
+          [
+            0.0,
+            0.001
+          ]
+        ],
+        "pz_min": -0.05,
+        "pz_max": 2.0,
+        "pitch_max": 0.7853981633974483,
+        "std_w": [
+          0.0,
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          0.2
+        ],
+        "violation_probability": 0.1,
+        "backoff_eps": 1e-05,
+        "linear_solver": "mumps",
+        "model": "RICCATI_ZORO_FIXED_WEIGHTS",
+        "periodic": true,
+        "periodic_riccati_solver": "iterative",
+        "periodic_covariance_solver": "iterative",
+        "riccati_step_regu": 0.0,
+        "nominal_step_regu": 0.0,
+        "covariance_propagation": "covariance",
+        "qr_regularization": 1e-16,
+        "feedback_regularization": 0.0,
+        "periodic_lqr_initialization": false
+      }
+    }
+  }
+}
